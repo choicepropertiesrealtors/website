@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Homes and land for sale in Lekki, Ajah, Epe and Sagamu — verified titles (C of O &amp; Governor's Consent), flexible payment plans, free site inspection. Your Exact Choice!" />
+    <link rel="preload" as="image" href="assets/choice-hero-1.webp" />
     <link rel="icon" type="image/png" href="assets/636102cf5af0.png" />
     <title>Homes &amp; Land for Sale in Lekki, Lagos | Choice Properties Realtors</title>
     <link rel="canonical" href="https://choicepropertiesrealtors.github.io/website/" />
@@ -686,6 +687,32 @@
         nav.main .btn { margin-top: 12px; justify-content: center; }
         .menu-toggle { display: block; }
       }
+
+      /* hero slider 30 Nov */
+      .hero .wrap.hgrid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 20px 48px; align-items: center; }
+      .hero .hgrid .htext { min-width: 0; }
+      .hero .hgrid .searchbar { grid-column: 1 / -1; }
+      .hslider { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 430px; margin: 0 auto; border-radius: 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.65); background: #2a2f36; isolation: isolate; }
+      .hslider:before { content: ""; position: absolute; inset: -10px; border: 2px solid rgba(255,89,97,.6); border-radius: 28px; transform: rotate(-2.5deg); z-index: -1; }
+      .hslide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.5s ease-in-out; border-radius: 22px; overflow: hidden; }
+      .hslide.on { opacity: 1; z-index: 1; }
+      .hslide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1); transition: transform 8s ease-out; }
+      .hslide.on img { transform: scale(1.06); }
+      .hslide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 18px 40px; background: linear-gradient(180deg, transparent, rgba(10,11,14,.82)); color: #fff; font-size: .92rem; line-height: 1.35; }
+      .hslide figcaption b { display: block; font-size: 1rem; }
+      .hslide figcaption a { color: #fff; text-decoration: none; }
+      .hslide figcaption a span { color: #ff8a90; font-weight: 700; white-space: nowrap; }
+      .hdots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; z-index: 3; }
+      .hdots button { width: 9px; height: 9px; padding: 0; border-radius: 999px; border: 0; background: rgba(255,255,255,.55); cursor: pointer; transition: width .3s, background .3s; }
+      .hdots button.on { width: 26px; background: #fff; }
+      @media (max-width: 900px) {
+        .hero .wrap.hgrid { grid-template-columns: 1fr; }
+        .hslider { max-width: 360px; margin: 18px auto 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hslide, .hslide img { transition: none; }
+        .hslide.on img { transform: none; }
+      }
     </style>
   </head>
   <body>
@@ -744,15 +771,18 @@
     <main id="top">
       <!-- hero -->
       <div class="hero">
-        <img loading="lazy" class="bg" src="assets/7055ebab3cc0.webp" alt="Modern detached duplex with a paved compound in Lagos, Nigeria" />
+        <img class="bg" src="assets/7055ebab3cc0.webp" alt="Modern detached duplex with a paved compound in Lagos, Nigeria" />
         <div class="shade"></div>
-        <div class="wrap">
+        <div class="wrap hgrid">
+          <div class="htext">
           <h1>Find a home that is <em>your exact choice</em></h1>
           <p class="lede">Choice Properties Realtors helps you buy, sell and rent homes, apartments and land across Nigeria — verified properties, honest guidance, and a team that answers when you call.</p>
           <div class="cta-row">
             <a class="btn btn-brand" href="#listings">Browse Listings</a>
             <a class="btn btn-outline-w" href="#contact">Make an Enquiry</a>
           </div>
+          </div>
+          <div class="hslider" id="hslider" aria-roledescription="carousel" aria-label="Luxury homes we market"><figure class="hslide on"><img src="assets/choice-hero-1.webp" alt="5-Bedroom Fully Detached Duplex in Orchid, Lekki" width="800" height="1000" fetchpriority="high" decoding="async" /><figcaption><a href="#listing-orchid-5bed-duplex"><b>5-Bedroom Fully Detached Duplex</b>Orchid, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-2.webp" alt="5-Bedroom Detached Duplex in Chevron, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-chevron-duplex"><b>5-Bedroom Detached Duplex</b>Chevron, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-3.webp" alt="5-Bedroom Fully Detached Duplex in Ikate, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-ikate-5bed-duplex"><b>5-Bedroom Fully Detached Duplex</b>Ikate, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-4.webp" alt="Value Centric 5-Bedroom Duplex in Ikota, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-value-centric-ikota"><b>Value Centric 5-Bedroom Duplex</b>Ikota, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-5.webp" alt="4-Bedroom Semi-Detached Triplex in Orchid, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-orchid-4bed-triplex"><b>4-Bedroom Semi-Detached Triplex</b>Orchid, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-6.webp" alt="3-Bedroom Semi-Detached Duplex in Okun Ajah, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-okun-ajah"><b>3-Bedroom Semi-Detached Duplex</b>Okun Ajah, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-7.webp" alt="3-Bedroom Penthouse in Ikate, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-ikate-penthouse"><b>3-Bedroom Penthouse</b>Ikate, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-8.webp" alt="5-Bedroom Duplex with Pool in Orchid, Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-orchid-5bed-450m"><b>5-Bedroom Duplex with Pool</b>Orchid, Lekki · <span>View listing →</span></a></figcaption></figure><figure class="hslide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="assets/choice-hero-9.webp" alt="3-Bedroom Bungalow + BQ in Eleko, Ibeju Lekki" width="800" height="1000" decoding="async" /><figcaption><a href="#listing-urban-signature-bungalow"><b>3-Bedroom Bungalow + BQ</b>Eleko, Ibeju Lekki · <span>View listing →</span></a></figcaption></figure><div class="hdots"><button type="button" aria-label="Picture 1 of 9" class="on" aria-current="true"></button><button type="button" aria-label="Picture 2 of 9"></button><button type="button" aria-label="Picture 3 of 9"></button><button type="button" aria-label="Picture 4 of 9"></button><button type="button" aria-label="Picture 5 of 9"></button><button type="button" aria-label="Picture 6 of 9"></button><button type="button" aria-label="Picture 7 of 9"></button><button type="button" aria-label="Picture 8 of 9"></button><button type="button" aria-label="Picture 9 of 9"></button></div></div>
           <form class="searchbar" id="searchBar" aria-label="Property search">
             <div class="field">
               <label for="qLocation">Location</label>
@@ -4449,7 +4479,7 @@
             </a>
             <a class="blog-card" href="blog/300sqm-vs-500sqm-choosing-plot-size/">
               <span class="blog-photo">
-                <img src="assets/091ff928f9a1.webp" alt="Estate plots at Maven Estate" loading="lazy" />
+                <img src="assets/af27195678a8.webp" alt="Mowe Prime Estate flyer comparing the Standard 300 SQM plot and the Premium 500 SQM plot" loading="lazy" />
                 <span class="blog-cat blog-cat-invest">Investment</span>
               </span>
               <span class="blog-card-body">
@@ -4497,7 +4527,7 @@
             </a>
             <a class="blog-card" href="blog/buy-house-lagos-instalment-payment-plans/">
               <span class="blog-photo">
-                <img src="assets/75ada4539b82.webp" alt="Exterior of the Urban Signature bungalow at Eleko, Ibeju Lekki" loading="lazy" />
+                <img src="assets/02d3c2c858a8.webp" alt="Key Haven Estate, Kajola payment plan flyer for the 2-bedroom home + BQ, showing prices from 0–6 months to 19–24 months" loading="lazy" />
                 <span class="blog-cat">Buying Guide</span>
               </span>
               <span class="blog-card-body">
@@ -4959,8 +4989,8 @@
           '300sqm-vs-500sqm-choosing-plot-size': {
             cat: 'Investment', mins: 4,
             title: '300 sqm vs 500 sqm: Choosing the Right Plot Size for Your Budget',
-            cover: 'assets/091ff928f9a1.webp',
-            alt: 'Estate plots at Maven Estate',
+            cover: 'assets/af27195678a8.webp',
+            alt: 'Mowe Prime Estate flyer comparing the Standard 300 SQM plot and the Premium 500 SQM plot',
             body: '<p>All our land estates offer two plot sizes — 300 sqm and 500 sqm — and buyers often ask which to pick. The honest answer: it depends on your plan for the land.</p>' +
               '<h3>What fits on 300 sqm?</h3>' +
               '<p>A comfortable 3-bedroom bungalow or a 4-bedroom duplex with parking and a small compound. For most families building a home, 300 sqm is plenty — and it keeps your total cost (land + development fee + documentation) lower. At Maven Estate Phase 3, for example, the full 300 sqm package is ₦1.5m versus ₦2.5m for 500 sqm.</p>' +
@@ -5057,8 +5087,8 @@
           'buy-house-lagos-instalment-payment-plans': {
             cat: 'Buying Guide', mins: 6,
             title: 'How to Buy a House in Nigeria on Instalments: Payment Plans Explained in Plain Naira',
-            cover: 'assets/75ada4539b82.webp',
-            alt: 'Exterior of the Urban Signature bungalow at Eleko, Ibeju Lekki',
+            cover: 'assets/02d3c2c858a8.webp',
+            alt: 'Key Haven Estate, Kajola payment plan flyer for the 2-bedroom home + BQ, showing prices from 0–6 months to 19–24 months',
             body: '<p>"Can I pay small small?" is the question we hear most on WhatsApp. The answer is yes. Most new estates in Lagos and Ogun now sell on payment plans. But the plans are not all the same, and the difference can be millions of naira. Here is how they work.</p>' +
               '<h3>1. The initial deposit</h3>' +
               '<p>Almost every plan starts with an initial deposit. It secures your unit and starts your payment clock. On our current listings, deposits range from ₦5,000,000 (Villa Nova 2-Bedroom, Celebration Parkland, ÈRÍ Lagos) to a percentage of the price, such as 30% at Heirs Residence in Ajah.</p>' +
@@ -5311,5 +5341,33 @@
         }
       })();
     </script>
-  </body>
+  
+    <script>
+      /* hero slider 30 Nov */
+      (function () {
+        var box = document.getElementById('hslider'); if (!box) return;
+        var sl = [].slice.call(box.querySelectorAll('.hslide')), dt = [].slice.call(box.querySelectorAll('.hdots button')), cur = 0, tm, paused = false;
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function load(s) { var m = s && s.querySelector('img[data-src]'); if (m) { m.src = m.getAttribute('data-src'); m.removeAttribute('data-src'); } }
+        function show(i) {
+          sl[cur].classList.remove('on'); dt[cur].classList.remove('on'); dt[cur].removeAttribute('aria-current');
+          cur = (i + sl.length) % sl.length; load(sl[cur]);
+          sl[cur].classList.add('on'); dt[cur].classList.add('on'); dt[cur].setAttribute('aria-current', 'true');
+          load(sl[(cur + 1) % sl.length]);
+        }
+        function auto() { clearInterval(tm); if (!still && !paused) tm = setInterval(function () { show(cur + 1); }, 6500); }
+        dt.forEach(function (d, i) { d.addEventListener('click', function () { show(i); auto(); }); });
+        box.addEventListener('mouseenter', function () { paused = true; clearInterval(tm); });
+        box.addEventListener('mouseleave', function () { paused = false; auto(); });
+        box.addEventListener('focusin', function () { paused = true; clearInterval(tm); });
+        box.addEventListener('focusout', function () { paused = false; auto(); });
+        var x0 = null;
+        box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); auto(); } }, { passive: true });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(tm); else auto(); });
+        window.addEventListener('load', function () { setTimeout(function () { load(sl[1]); }, 1200); });
+        auto();
+      })();
+    </script>
+</body>
 </html>
