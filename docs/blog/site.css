@@ -632,7 +632,7 @@
         .menu-toggle { display: block; }
       }
 
-    
+
       /* hero slider 30 Nov */
       .hero .wrap.hgrid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 20px 48px; align-items: center; }
       .hero .hgrid .htext { min-width: 0; }

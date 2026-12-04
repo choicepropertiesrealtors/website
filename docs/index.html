@@ -692,7 +692,7 @@
         .menu-toggle { display: block; }
       }
 
-    
+
       /* hero slider 30 Nov */
       .hero .wrap.hgrid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 20px 48px; align-items: center; }
       .hero .hgrid .htext { min-width: 0; }
@@ -4795,8 +4795,16 @@
         var noResults = document.getElementById('noResults');
         var luxurySection = document.getElementById('luxury');
         var landSection = document.getElementById('land');
-        var luxuryCount = luxurySection ? luxurySection.querySelectorAll('.luxury-card').length : 0;
-        var landCount = landSection ? landSection.querySelectorAll('.land-card').length : 0;
+        var luxuryCards = luxurySection ? Array.prototype.slice.call(luxurySection.querySelectorAll('.luxury-card')) : [];
+        var landCards = landSection ? Array.prototype.slice.call(landSection.querySelectorAll('.land-card')) : [];
+        // Location text for each section card, taken from its .loc line, so
+        // the hero search Location field can narrow these cards too.
+        function cardLocation(card) {
+          var loc = card.querySelector('.loc');
+          return loc ? loc.textContent.trim().toLowerCase() : '';
+        }
+        luxuryCards.forEach(function (card) { card.setAttribute('data-location', cardLocation(card)); });
+        landCards.forEach(function (card) { card.setAttribute('data-location', cardLocation(card)); });
         var state = { type: 'all', location: '', beds: 0 };
 
         function applyFilters() {
@@ -4811,12 +4819,21 @@
           });
           // Homes for sale live in Luxury Homes; land has its own section.
           // Everything currently listed is for sale, so "rent" matches none.
+          // Within a shown section, the Location search narrows the cards.
           var showLuxury = state.type === 'all' || state.type === 'sale';
           var showLand = state.type === 'all' || state.type === 'land';
           if (luxurySection) luxurySection.style.display = showLuxury ? '' : 'none';
           if (landSection) landSection.style.display = showLand ? '' : 'none';
-          if (showLuxury) visible += luxuryCount;
-          if (showLand) visible += landCount;
+          luxuryCards.forEach(function (card) {
+            var show = showLuxury && (!state.location || (card.getAttribute('data-location') || '').indexOf(state.location) !== -1);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+          landCards.forEach(function (card) {
+            var show = showLand && (!state.location || (card.getAttribute('data-location') || '').indexOf(state.location) !== -1);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
           noResults.style.display = visible === 0 ? 'block' : 'none';
           return visible;
         }
@@ -4864,8 +4881,11 @@
               state.beds = 0;
               setActiveChip();
               applyFilters();
-              var navTarget = document.getElementById(link.getAttribute('href').slice(1));
-              if (navTarget) navTarget.scrollIntoView();
+              // The reset may have just revealed the section this link points
+              // to, so scroll to its target now that it is visible again.
+              var href = link.getAttribute('href');
+              var target = href ? document.querySelector(href) : null;
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           });
         });
