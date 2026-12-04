@@ -4822,18 +4822,22 @@
           // Within a shown section, the Location search narrows the cards.
           var showLuxury = state.type === 'all' || state.type === 'sale';
           var showLand = state.type === 'all' || state.type === 'land';
-          if (luxurySection) luxurySection.style.display = showLuxury ? '' : 'none';
-          if (landSection) landSection.style.display = showLand ? '' : 'none';
+          var luxuryVisible = 0;
           luxuryCards.forEach(function (card) {
             var show = showLuxury && (!state.location || (card.getAttribute('data-location') || '').indexOf(state.location) !== -1);
             card.style.display = show ? '' : 'none';
-            if (show) visible++;
+            if (show) { visible++; luxuryVisible++; }
           });
+          var landVisible = 0;
           landCards.forEach(function (card) {
             var show = showLand && (!state.location || (card.getAttribute('data-location') || '').indexOf(state.location) !== -1);
             card.style.display = show ? '' : 'none';
-            if (show) visible++;
+            if (show) { visible++; landVisible++; }
           });
+          // A section left with no matching cards is hidden entirely, so
+          // its heading never sits above an empty space.
+          if (luxurySection) luxurySection.style.display = luxuryVisible > 0 ? '' : 'none';
+          if (landSection) landSection.style.display = landVisible > 0 ? '' : 'none';
           noResults.style.display = visible === 0 ? 'block' : 'none';
           return visible;
         }
@@ -4858,6 +4862,18 @@
         function scrollToFilterTarget() {
           var target = filterTarget();
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // After a hero search, land on the first section (in page order)
+        // that still has matching cards — not the featured box when the
+        // matches are further down. If nothing matches anywhere, land on
+        // the "no matches" note instead.
+        function searchTarget() {
+          var anyFeatured = cards.some(function (card) { return card.style.display !== 'none'; });
+          if (anyFeatured) return document.getElementById('listings');
+          if (luxurySection && luxurySection.style.display !== 'none') return luxurySection;
+          if (landSection && landSection.style.display !== 'none') return landSection;
+          return noResults;
         }
 
         chips.forEach(function (chip) {
@@ -4902,7 +4918,8 @@
           state.type = type || 'all';
           setActiveChip();
           applyFilters();
-          scrollToFilterTarget();
+          var target = searchTarget();
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         // Blog articles + overlay reader (deep-linked via #blog/<slug>)
