@@ -692,6 +692,7 @@
         .menu-toggle { display: block; }
       }
 
+    
       /* hero slider 30 Nov */
       .hero .wrap.hgrid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 20px 48px; align-items: center; }
       .hero .hgrid .htext { min-width: 0; }
@@ -824,10 +825,10 @@
             <p>A look at the kinds of properties we market. New homes and plots are added regularly — if you don't see what you need, tell us and we'll search for you.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter listings">
-            <button class="chip active" data-filter="all" type="button">All properties</button>
-            <button class="chip" data-filter="sale" type="button">For sale</button>
-            <button class="chip" data-filter="rent" type="button">For rent</button>
-            <button class="chip" data-filter="land" type="button">Land</button>
+            <button class="chip active" data-filter="all" type="button" aria-pressed="true">All properties</button>
+            <button class="chip" data-filter="sale" type="button" aria-pressed="false">For sale</button>
+            <button class="chip" data-filter="rent" type="button" aria-pressed="false">For rent</button>
+            <button class="chip" data-filter="land" type="button" aria-pressed="false">Land</button>
           </div>
           <div class="cards" id="cards">
 
@@ -4784,10 +4785,18 @@
         window.addEventListener('hashchange', focusListingFromHash);
         focusListingFromHash();
 
-        // Listing filtering (chips + hero search share one filter pass)
+        // Listing filtering (chips + hero search share one filter pass).
+        // The featured grid (#cards) may be empty; the full listings live in
+        // the Luxury Homes section (homes for sale) and the Land section, so
+        // the type filter shows/hides those sections too, and a chip click
+        // scrolls to the listings it selects.
         var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
         var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
         var noResults = document.getElementById('noResults');
+        var luxurySection = document.getElementById('luxury');
+        var landSection = document.getElementById('land');
+        var luxuryCount = luxurySection ? luxurySection.querySelectorAll('.luxury-card').length : 0;
+        var landCount = landSection ? landSection.querySelectorAll('.land-card').length : 0;
         var state = { type: 'all', location: '', beds: 0 };
 
         function applyFilters() {
@@ -4800,15 +4809,64 @@
             card.style.display = show ? '' : 'none';
             if (show) visible++;
           });
+          // Homes for sale live in Luxury Homes; land has its own section.
+          // Everything currently listed is for sale, so "rent" matches none.
+          var showLuxury = state.type === 'all' || state.type === 'sale';
+          var showLand = state.type === 'all' || state.type === 'land';
+          if (luxurySection) luxurySection.style.display = showLuxury ? '' : 'none';
+          if (landSection) landSection.style.display = showLand ? '' : 'none';
+          if (showLuxury) visible += luxuryCount;
+          if (showLand) visible += landCount;
           noResults.style.display = visible === 0 ? 'block' : 'none';
+          return visible;
+        }
+
+        function setActiveChip() {
+          chips.forEach(function (c) {
+            var on = c.getAttribute('data-filter') === state.type;
+            c.classList.toggle('active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        }
+
+        // Where a filter choice should land the reader: the first section
+        // that still has matching listings (or the listings head, where the
+        // "no matches" note sits, when nothing matches).
+        function filterTarget() {
+          if (state.type === 'land') return landSection;
+          if (state.type === 'sale') return luxurySection;
+          return document.getElementById('listings');
+        }
+
+        function scrollToFilterTarget() {
+          var target = filterTarget();
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
-            chips.forEach(function (c) { c.classList.remove('active'); });
-            chip.classList.add('active');
             state.type = chip.getAttribute('data-filter');
+            state.location = '';
+            state.beds = 0;
+            setActiveChip();
             applyFilters();
+            scrollToFilterTarget();
+          });
+        });
+
+        // Nav/footer links into a section a filter may have hidden: reset
+        // the filter first so the link always lands on visible listings.
+        Array.prototype.forEach.call(document.querySelectorAll('a[href="#luxury"], a[href="#land"], a[href="#listings"], a[href^="#listing-"]'), function (link) {
+          link.addEventListener('click', function () {
+            if (state.type !== 'all') {
+              state.type = 'all';
+              state.location = '';
+              state.beds = 0;
+              setActiveChip();
+              applyFilters();
+              var navTarget = document.getElementById(link.getAttribute('href').slice(1));
+              if (navTarget) navTarget.scrollIntoView();
+            }
           });
         });
 
@@ -4822,11 +4880,9 @@
           state.location = loc ? loc.split(/\s+/).filter(function (w) { return w.length > 2; })[0] || loc : '';
           state.beds = beds;
           state.type = type || 'all';
-          chips.forEach(function (c) {
-            c.classList.toggle('active', c.getAttribute('data-filter') === state.type);
-          });
+          setActiveChip();
           applyFilters();
-          document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+          scrollToFilterTarget();
         });
 
         // Blog articles + overlay reader (deep-linked via #blog/<slug>)
