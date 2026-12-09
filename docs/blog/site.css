@@ -612,7 +612,7 @@
         html { scroll-behavior: auto; }
         .btn, .blog-card { transition: none; }
       }
-      /* nav fix 23 Nov: keep links and WhatsApp button on one line */
+          /* nav fix 23 Nov: keep links and WhatsApp button on one line */
       nav.main { gap: 22px; }
       nav.main a, nav.main .btn { white-space: nowrap; }
       @media (max-width: 1320px) {
@@ -631,6 +631,7 @@
         nav.main .btn { margin-top: 12px; justify-content: center; }
         .menu-toggle { display: block; }
       }
+
     
       /* hero slider 30 Nov */
       .hero .wrap.hgrid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,0.85fr); gap: 20px 48px; align-items: center; }
